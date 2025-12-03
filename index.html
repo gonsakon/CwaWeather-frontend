@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>森森天氣</title>
-    <link rel="icon" type="image/png" href="./icon-v2.png">
-    <link rel="apple-touch-icon" href="./icon-v2.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="./icon-v2.png">
+    <title>出差天氣小幫手</title>
+    <link rel="icon" type="image/png" href="./icon.png">
+    <link rel="apple-touch-icon" href="./icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap"
@@ -15,14 +15,15 @@
 
     <style>
         :root {
-            --ac-green: #7DE1A9;
-            --ac-bg-pattern: #8FD8AF;
-            --ac-cream: #FFFEF2;
-            --ac-yellow: #F9F195;
-            --ac-brown: #796452;
-            --ac-blue: #4FB5D9;
-            --ac-dark: #58504A;
-            --ac-card-border: #E6E0C8;
+            --ac-green: #C6E7FF;
+            --ac-bg-pattern: #D4F6FF;
+            --ac-cream: #FFF4D2;
+            --ac-yellow: #B799FF;
+
+            --ac-brown: #6A4C9C;
+            --ac-blue: #ACBCFF;
+            --ac-dark: #6A4C9C;
+            --ac-card-border: #E5D1FA;
         }
 
         * {
@@ -37,7 +38,7 @@
             background-color: var(--ac-green);
             /* 更細緻的斜紋背景 */
             background-image:
-                repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255, 255, 255, 0.2) 20px, rgba(255, 255, 255, 0.2) 40px);
+                repeating-linear-gradient(45deg, transparent, transparent 20px, var(--ac-bg-pattern) 20px, var(--ac-bg-pattern) 40px);
             min-height: 100vh;
             color: var(--ac-dark);
             /* 防止 iOS 左右滑動 */
@@ -78,6 +79,33 @@
             border-radius: 12px;
         }
 
+        .city-switch {
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 5px;
+            border-radius: 25px;
+            margin-left: 10px;
+        }
+
+        .city-btn {
+            background: transparent;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-family: 'Zen Maru Gothic', sans-serif;
+            font-weight: 900;
+            color: var(--ac-brown);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .city-btn.active {
+            background: var(--ac-yellow);
+            color: var(--ac-brown);
+            box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.1);
+        }
+
         .container {
             padding: 20px;
             max-width: 600px;
@@ -104,7 +132,7 @@
             left: 50%;
             transform: translateX(-50%);
             background: var(--ac-blue);
-            color: white;
+            color: var(--ac-dark);
             padding: 5px 20px;
             border-radius: 20px;
             font-weight: bold;
@@ -187,9 +215,9 @@
         /* === 稍後預報：橫向滑動區 === */
         .section-title {
             font-size: 1.2rem;
-            color: white;
+            color: var(--ac-dark);
             margin-bottom: 15px;
-            margin-left: 10px;
+            /* margin-left: 10px; 移除此行以對齊 */
             font-weight: 900;
             text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.1);
         }
@@ -199,6 +227,10 @@
             overflow-x: auto;
             gap: 15px;
             padding-bottom: 10px;
+            padding-left: 0;
+            /* 強制左對齊 */
+            justify-content: flex-start;
+            /* 強制左對齊 */
             /* 隱藏滾動條但保留功能 */
             scrollbar-width: none;
             -ms-overflow-style: none;
@@ -216,12 +248,14 @@
             text-align: center;
             border: 3px solid white;
             flex-shrink: 0;
+            flex-grow: 1;
+            /* 讓卡片自動填滿寬度 */
             /* 防止被擠壓 */
         }
 
         .mini-time {
             background: var(--ac-green);
-            color: white;
+            color: var(--ac-dark);
             padding: 3px 10px;
             border-radius: 10px;
             font-size: 0.8rem;
@@ -261,10 +295,16 @@
 <body>
     <div id="loading" class="loading-screen">
         <div style="font-size: 4rem; animation: bounce 2s infinite;">☁️</div>
-        <p style="color: white; font-weight: bold; margin-top: 20px;">正在觀測雲的流動...</p>
+        <p style="color: var(--ac-dark); font-weight: bold; margin-top: 20px; font-size: 1.5rem;">正在觀測雲的流動...</p>
     </div>
     <div class="status-bar">
-        <div class="location-pill">📍 高雄</div>
+        <div class="location-pill" id="locationTitle">📍 宜蘭</div>
+        <div class="city-switch">
+            <button class="city-btn active" onclick="switchCity('yilan')">宜蘭</button>
+            <button class="city-btn" onclick="switchCity('taipei')">台北</button>
+            <button class="city-btn" onclick="switchCity('taoyuan')">桃園</button>
+            <button class="city-btn" onclick="switchCity('kaohsiung')">高雄</button>
+        </div>
         <div id="updateTime" class="update-pill">更新中...</div>
     </div>
 
@@ -280,7 +320,38 @@
     </div>
 
     <script>
-        const API_URL = "https://cwa-backend-api.zeabur.app/api/weather/kaohsiung";
+        const BASE_API_URL = "https://laundryhelper.zeabur.app/api/weather";
+        let currentCity = 'yilan';
+
+        const CITY_MAP = {
+            yilan: "宜蘭",
+            taipei: "台北",
+            taoyuan: "桃園",
+            kaohsiung: "高雄"
+        };
+
+        function switchCity(city) {
+            if (currentCity === city) return;
+
+            currentCity = city;
+
+            // 更新按鈕狀態
+            document.querySelectorAll('.city-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === CITY_MAP[city]) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // 更新標題
+            const locationTitle = document.getElementById('locationTitle');
+            locationTitle.textContent = `📍 ${CITY_MAP[city]}`;
+
+            // 重新抓取資料
+            document.getElementById('loading').style.display = 'flex';
+            document.getElementById('mainContent').style.display = 'none';
+            fetchWeather();
+        }
 
         function getWeatherIcon(weather) {
             if (!weather) return "🌤️";
@@ -398,7 +469,7 @@
                 const delayPromise = new Promise(resolve => setTimeout(resolve, 1500));
 
                 // 2. 定義「抓取資料」的工作
-                const fetchPromise = fetch(API_URL).then(res => res.json());
+                const fetchPromise = fetch(`${BASE_API_URL}/${currentCity}`).then(res => res.json());
 
                 // 3. Promise.all 會等待「兩個都完成」才會往下走
                 // result 陣列裡，第一個是 delay 的結果(沒用到)，第二個是 api 的 json 資料
