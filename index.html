@@ -15,14 +15,15 @@
 
     <style>
         :root {
-            --ac-green: #7DE1A9;
-            --ac-bg-pattern: #8FD8AF;
-            --ac-cream: #FFFEF2;
-            --ac-yellow: #F9F195;
-            --ac-brown: #796452;
-            --ac-blue: #4FB5D9;
-            --ac-dark: #58504A;
-            --ac-card-border: #E6E0C8;
+            --ac-green: #C6E7FF;
+            --ac-bg-pattern: #D4F6FF;
+            --ac-cream: #FFF4D2;
+            --ac-yellow: #B799FF;
+
+            --ac-brown: #6A4C9C;
+            --ac-blue: #ACBCFF;
+            --ac-dark: #6A4C9C;
+            --ac-card-border: #E5D1FA;
         }
 
         * {
@@ -37,7 +38,7 @@
             background-color: var(--ac-green);
             /* 更細緻的斜紋背景 */
             background-image:
-                repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255, 255, 255, 0.2) 20px, rgba(255, 255, 255, 0.2) 40px);
+                repeating-linear-gradient(45deg, transparent, transparent 20px, var(--ac-bg-pattern) 20px, var(--ac-bg-pattern) 40px);
             min-height: 100vh;
             color: var(--ac-dark);
             /* 防止 iOS 左右滑動 */
@@ -131,7 +132,7 @@
             left: 50%;
             transform: translateX(-50%);
             background: var(--ac-blue);
-            color: white;
+            color: var(--ac-dark);
             padding: 5px 20px;
             border-radius: 20px;
             font-weight: bold;
@@ -214,7 +215,7 @@
         /* === 稍後預報：橫向滑動區 === */
         .section-title {
             font-size: 1.2rem;
-            color: white;
+            color: var(--ac-dark);
             margin-bottom: 15px;
             /* margin-left: 10px; 移除此行以對齊 */
             font-weight: 900;
@@ -254,7 +255,7 @@
 
         .mini-time {
             background: var(--ac-green);
-            color: white;
+            color: var(--ac-dark);
             padding: 3px 10px;
             border-radius: 10px;
             font-size: 0.8rem;
@@ -294,7 +295,7 @@
 <body>
     <div id="loading" class="loading-screen">
         <div style="font-size: 4rem; animation: bounce 2s infinite;">☁️</div>
-        <p style="color: white; font-weight: bold; margin-top: 20px;">正在觀測雲的流動...</p>
+        <p style="color: var(--ac-dark); font-weight: bold; margin-top: 20px; font-size: 1.5rem;">正在觀測雲的流動...</p>
     </div>
     <div class="status-bar">
         <div class="location-pill" id="locationTitle">📍 宜蘭</div>
