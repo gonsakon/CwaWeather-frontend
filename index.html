@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>森森天氣</title>
+    <title>郊山健行</title>
     <link rel="icon" type="image/png" href="./icon-v2.png">
     <link rel="apple-touch-icon" href="./icon-v2.png">
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-v2.png">
@@ -15,14 +15,15 @@
 
     <style>
         :root {
-            --ac-green: #7DE1A9;
-            --ac-bg-pattern: #8FD8AF;
-            --ac-cream: #FFFEF2;
-            --ac-yellow: #F9F195;
-            --ac-brown: #796452;
-            --ac-blue: #4FB5D9;
-            --ac-dark: #58504A;
-            --ac-card-border: #E6E0C8;
+            --mountain-green: #4A7C59;
+            --forest-dark: #2C5F2D;
+            --earth-brown: #8B7355;
+            --light-moss: #A8C686;
+            --cream: #F5F1E8;
+            --sand: #D4C4A8;
+            --pine-green: #556B2F;
+            --dark-wood: #3E3022;
+            --stone-gray: #7C7C7C;
         }
 
         * {
@@ -34,12 +35,12 @@
 
         body {
             font-family: 'Zen Maru Gothic', sans-serif;
-            background-color: var(--ac-green);
-            /* 更細緻的斜紋背景 */
+            background-color: var(--mountain-green);
+            /* 山林紋理背景 */
             background-image:
-                repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255, 255, 255, 0.2) 20px, rgba(255, 255, 255, 0.2) 40px);
+                repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(44, 95, 45, 0.3) 20px, rgba(44, 95, 45, 0.3) 40px);
             min-height: 100vh;
-            color: var(--ac-dark);
+            color: var(--dark-wood);
             /* 防止 iOS 左右滑動 */
             overflow-x: hidden;
             padding-bottom: 20px;
@@ -59,15 +60,15 @@
         }
 
         .location-pill {
-            background: var(--ac-yellow);
-            color: var(--ac-brown);
+            background: var(--sand);
+            color: var(--dark-wood);
             padding: 5px 15px;
             border-radius: 20px;
             font-weight: 900;
             font-size: 1.1rem;
             transform: rotate(-2deg);
-            border: 2px solid white;
-            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--cream);
+            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
         }
 
         .update-pill {
@@ -87,29 +88,29 @@
 
         /* === 核心：今日焦點卡片 === */
         .hero-card {
-            background: var(--ac-cream);
+            background: var(--cream);
             border-radius: 35px;
             padding: 30px 25px;
             text-align: center;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-            border: 4px solid white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 4px solid var(--earth-brown);
             margin-bottom: 25px;
             position: relative;
         }
 
-        /* 像動森的對話氣泡 */
+        /* 時段標籤 */
         .hero-period {
             position: absolute;
             top: -15px;
             left: 50%;
             transform: translateX(-50%);
-            background: var(--ac-blue);
+            background: var(--pine-green);
             color: white;
             padding: 5px 20px;
             border-radius: 20px;
             font-weight: bold;
-            border: 3px solid white;
-            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+            border: 3px solid var(--earth-brown);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
         }
 
         .hero-temp-container {
@@ -141,7 +142,7 @@
         .hero-temp {
             font-size: 4.5rem;
             font-weight: 900;
-            color: var(--ac-brown);
+            color: var(--earth-brown);
             line-height: 1;
         }
 
@@ -152,14 +153,14 @@
             font-weight: bold;
         }
 
-        /* === 上班族最愛的：快速建議區 === */
+        /* === 登山建議區 === */
         .advice-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
             margin-top: 20px;
             padding-top: 20px;
-            border-top: 2px dashed #E0D8C0;
+            border-top: 2px dashed var(--earth-brown);
         }
 
         .advice-item {
@@ -179,7 +180,7 @@
         .advice-text {
             font-size: 1.4rem;
             font-weight: 900;
-            color: var(--ac-brown);
+            color: var(--dark-wood);
             margin: 5px 0;
             line-height: 1.2;
         }
@@ -210,17 +211,17 @@
 
         .mini-card {
             min-width: 140px;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(245, 241, 232, 0.9);
             border-radius: 25px;
             padding: 20px 15px;
             text-align: center;
-            border: 3px solid white;
+            border: 3px solid var(--earth-brown);
             flex-shrink: 0;
             /* 防止被擠壓 */
         }
 
         .mini-time {
-            background: var(--ac-green);
+            background: var(--mountain-green);
             color: white;
             padding: 3px 10px;
             border-radius: 10px;
@@ -238,7 +239,7 @@
         .mini-temp {
             font-size: 1.2rem;
             font-weight: 800;
-            color: var(--ac-dark);
+            color: var(--dark-wood);
         }
 
         /* Loading 畫面 */
@@ -248,7 +249,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: var(--ac-green);
+            background: var(--mountain-green);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -260,8 +261,8 @@
 
 <body>
     <div id="loading" class="loading-screen">
-        <div style="font-size: 4rem; animation: bounce 2s infinite;">☁️</div>
-        <p style="color: white; font-weight: bold; margin-top: 20px;">正在觀測雲的流動...</p>
+        <div style="font-size: 4rem; animation: bounce 2s infinite;">🏔️</div>
+        <p style="color: white; font-weight: bold; margin-top: 20px;">正在探勘山徑...</p>
     </div>
     <div class="status-bar">
         <div class="location-pill">📍 台北</div>
@@ -293,21 +294,21 @@
         }
 
         function getAdvice(rainProb, maxTemp) {
-            let rainIcon = "🌂";
-            let rainText = "不用帶傘";
+            let rainIcon = "🎒";
+            let rainText = "輕裝上陣";
             if (parseInt(rainProb) > 30) {
-                rainIcon = "☂️";
-                rainText = "記得帶傘！";
+                rainIcon = "🧥";
+                rainText = "雨衣必備";
             }
 
             let clothIcon = "👕";
-            let clothText = "舒適穿搭";
+            let clothText = "排汗衣著";
             if (parseInt(maxTemp) >= 28) {
-                clothIcon = "🎽";
-                clothText = "短袖出發";
+                clothIcon = "🧢";
+                clothText = "防曬裝備";
             } else if (parseInt(maxTemp) <= 20) {
-                clothIcon = "🧥";
-                clothText = "加件外套";
+                clothIcon = "🧣";
+                clothText = "保暖洋蔥式";
             }
 
             return { rainIcon, rainText, clothIcon, clothText };
